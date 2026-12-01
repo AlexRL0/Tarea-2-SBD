@@ -23,7 +23,7 @@ def get_s3_client():
         endpoint_url=MINIO_ENDPOINT,
         aws_access_key_id=AWS_ACCESS_KEY_ID,
         aws_secret_access_key=AWS_SECRET_ACCESS_KEY,
-        region_name="eu-west-1"
+        region_name="eu-west-1",
     )
 
 
@@ -125,7 +125,8 @@ def main():
 
     for (anio_val, cat_val), group_df in df.groupby(["anio", "categoria"], dropna=False):
         safe_cat = str(cat_val).strip().replace("/", "-")
-        part_table = pa.Table.from_pandas(group_df, preserve_index=False)
+        part_df = group_df.drop(columns=["categoria"])
+        part_table = pa.Table.from_pandas(part_df, preserve_index=False)
         buf = io.BytesIO()
         pq.write_table(part_table, buf, compression="snappy")
         buf.seek(0)
