@@ -10,7 +10,7 @@ services:
       - .env
     command: server /data --console-address ":9001"
     volumes:
-      - ./minio_data:/data
+      - minio_data:/data
     networks:
       - lakehouse_net
 
@@ -23,12 +23,12 @@ services:
     env_file:
       - .env
     volumes:
-      - ./pg_data:/var/lib/postgresql/data
+      - pg_data:/var/lib/postgresql/data
     networks:
       - lakehouse_net
     depends_on:
       - minio
-  
+
   python-etl:
     build: .
     container_name: sbd_python_etl
@@ -45,3 +45,7 @@ services:
 networks:
   lakehouse_net:
     driver: bridge
+
+volumes:
+  minio_data:
+  pg_data:
